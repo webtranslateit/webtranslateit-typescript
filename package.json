@@ -1,0 +1,58 @@
+{
+  "name": "webtranslateit",
+  "version": "0.1.0-alpha.0",
+  "description": "TypeScript SDK for the WebTranslateIt API v2",
+  "license": "MIT",
+  "author": "WebTranslateIt",
+  "homepage": "https://webtranslateit.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webtranslateit/webtranslateit-typescript.git"
+  },
+  "bugs": "https://github.com/webtranslateit/webtranslateit-typescript/issues",
+  "keywords": [
+    "webtranslateit",
+    "translation",
+    "localization",
+    "i18n",
+    "sdk"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sync": {
+      "types": "./dist/sync.d.ts",
+      "node": "./dist/sync.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "openapi.yaml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit --strict",
+    "lint": "tsc --noEmit --strict -p tsconfig.lint.json && ! grep -nE '(:|as|<)[[:space:]]*any\\b' src/*.ts test/*.ts",
+    "test": "vitest run",
+    "generate": "./scripts/generate",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
